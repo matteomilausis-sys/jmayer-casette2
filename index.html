@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>JMayer casette in legno</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="JMayer casette in legno: casette da giardino su misura, accessori, fioriere e porta vasi in legno, progettazione e montaggio.">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html {
+      scroll-behavior:smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:#f5f7fa;
+      color:#111827;
+      line-height:1.5;
+    }
+
+    img { max-width:100%; display:block; }
+
+    a { text-decoration:none; color:inherit; }
+
+    .container {
+      max-width:1100px;
+      margin:0 auto;
+      padding:0 16px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      transition:box-shadow .2s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow:0 4px 12px rgba(15,23,42,0.12);
+    }
+
+    .navbar-inner {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 0;
+    }
+
+    .logo-wrap {
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .logo-text-main {
+      font-weight:800;
+      font-size:1.05rem;
+    }
+
+    .logo-text-sub {
+      font-size:0.8rem;
+      opacity:0.75;
+    }
+
+    .nav-links {
+      display:none;
+      gap:16px;
+      font-size:0.9rem;
+    }
+
+    .nav-links a {
+      opacity:0.85;
+    }
+
+    .nav-links a:hover {
+      opacity:1;
+    }
+
+    /* LOGO SVG */
+    .logo-svg {
+      width:32px;
+      height:32px;
+    }
+
+    /* HERO */
+    .hero {
+      padding:40px 0 32px;
+      background:linear-gradient(135deg,#e0f2e9,#f8fafc);
+    }
+
+    .hero-inner {
+      display:grid;
+      grid-template-columns:1fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .hero-title {
+      font-size:2rem;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .hero-subtitle {
+      font-size:0.98rem;
+      opacity:0.9;
+      max-width:500px;
+      margin-bottom:16px;
+    }
+
+    .hero-badges {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:16px;
+    }
+
+    .badge {
+      font-size:0.75rem;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid #cbd5e1;
+      background:#fff;
+    }
+
+    .hero-buttons {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:9px 18px;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-size:0.9rem;
+      font-weight:600;
+      transition:transform .1s ease, box-shadow .1s ease, background .1s ease;
+    }
+
+    .btn-primary {
+      background:#15803d;
+      color:#fff;
+      box-shadow:0 6px 14px rgba(21,128,61,0.35);
+    }
+    .btn-primary:hover {
+      transform:translateY(-1px);
+      box-shadow:0 10px 20px rgba(21,128,61,0.35);
+    }
+
+    .btn-outline {
+      background:#fff;
+      color:#15803d;
+      border:1px solid #15803d;
+    }
+    .btn-outline:hover {
+      background:#f0fdf4;
+    }
+
+    .hero-note {
+      font-size:0.8rem;
+      opacity:0.8;
+    }
+
+    .hero-visual {
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 12px 30px rgba(15,23,42,0.18);
+    }
+
+    .hero-visual img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .hero-thumbs {
+      display:flex;
+      gap:8px;
+      margin-top:8px;
+      overflow-x:auto;
+      padding-bottom:4px;
+    }
+
+    .hero-thumb {
+      flex:0 0 80px;
+      border-radius:10px;
+      overflow:hidden;
+      border:2px solid transparent;
+      cursor:pointer;
+      opacity:0.9;
+      transition:border .15s ease, opacity .15s ease, transform .1s ease;
+    }
+    .hero-thumb.active {
+      border-color:#15803d;
+      opacity:1;
+      transform:translateY(-1px);
+    }
+
+    /* SEZIONI GENERICHE */
+    section {
+      padding:36px 0;
+    }
+
+    .section-title {
+      font-size:1.5rem;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+
+    .section-subtitle {
+      font-size:0.95rem;
+      opacity:0.8;
+      margin-bottom:20px;
+      max-width:540px;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:1fr;
+      gap:16px;
+    }
+
+    .card {
+      background:#fff;
+      border-radius:16px;
+      padding:16px;
+      border:1px solid #e5e7eb;
+      box-shadow:0 4px 10px rgba(15,23,42,0.06);
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    .card:hover {
+      transform:translateY(-2px);
+      box-shadow:0 10px 24px rgba(15,23,42,0.12);
+    }
+
+    .card-title {
+      font-weight:600;
+      margin-bottom:4px;
+    }
+
+    .card-tag {
+      font-size:0.8rem;
+      opacity:0.7;
+      margin-bottom:6px;
+    }
+
+    .card-text {
+      font-size:0.9rem;
+    }
+
+    .chip-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      margin-top:8px;
+    }
+
+    .chip {
+      font-size:0.75rem;
+      padding:4px 8px;
+      border-radius:999px;
+      background:#f3f4f6;
+    }
+
+    /* GALLERIA */
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+    }
+    .gallery-item {
+      position:relative;
+      border-radius:12px;
+      overflow:hidden;
+      cursor:pointer;
+    }
+    .gallery-item::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,0.35),transparent);
+      opacity:0;
+      transition:opacity .15s ease;
+    }
+    .gallery-item:hover::after {
+      opacity:1;
+    }
+
+    .gallery-label {
+      position:absolute;
+      left:10px;
+      bottom:10px;
+      color:#fff;
+      font-size:0.75rem;
+      z-index:2;
+    }
+
+    /* MODALE immagine grande */
+    .lightbox {
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,0.7);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      opacity:0;
+      visibility:hidden;
+      transition:opacity .15s ease;
+      z-index:100;
+      padding:16px;
+    }
+
+    .lightbox.open {
+      opacity:1;
+      visibility:visible;
+    }
+
+    .lightbox-inner {
+      max-width:900px;
+      width:100%;
+    }
+
+    .lightbox img {
+      border-radius:14px;
+    }
+
+    .lightbox-close {
+      margin-top:8px;
+      text-align:right;
+      color:#e5e7eb;
+      font-size:0.85rem;
+      cursor:pointer;
+    }
+
+    /* PROCESSO */
+    .steps {
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+
+    .step-number {
+      font-weight:700;
+      color:#15803d;
+      margin-bottom:4px;
+      font-size:0.9rem;
+    }
+
+    /* FAQ (accordion semplice) */
+    .faq-item {
+      border-radius:12px;
+      border:1px solid #e5e7eb;
+      background:#fff;
+      margin-bottom:8px;
+      overflow:hidden;
+    }
+    .faq-header {
+      padding:10px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      cursor:pointer;
+    }
+    .faq-header span {
+      font-size:0.9rem;
+      font-weight:500;
+    }
+    .faq-icon {
+      font-size:1rem;
+    }
+    .faq-body {
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .2s ease;
+      padding:0 14px;
+      font-size:0.85rem;
+    }
+    .faq-body.open {
+      padding:0 14px 10px;
+    }
+
+    /* CONTATTI */
+    .contact-wrapper {
+      display:grid;
+      grid-template-columns:1fr;
+      gap:18px;
+    }
+
+    form {
+      display:grid;
+      gap:10px;
+      font-size:0.9rem;
+    }
+
+    label {
+      display:block;
+      margin-bottom:2px;
+      font-weight:500;
+    }
+
+    input, textarea {
+      width:100%;
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid #d1d5db;
+      font:inherit;
+      background:#fff;
+    }
+
+    textarea {
+      min-height:90px;
+      resize:vertical;
+    }
+
+    footer {
+      padding:18px 0 22px;
+      border-top:1px solid #e5e7eb;
+      font-size:0.8rem;
+      text-align:center;
+      opacity:0.75;
+    }
+
+    /* RESPONSIVE */
+    @media (min-width:640px) {
+      .nav-links { display:flex; }
+      .hero-inner { grid-template-columns:1.1fr 0.9fr; }
+      .hero-title { font-size:2.4rem; }
+      .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .gallery-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .contact-wrapper { grid-template-columns:1.1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container navbar-inner">
+    <div class="logo-wrap">
+      <!-- LOGO SVG SEMPLICE CASA + FOGLIA -->
+      <svg class="logo-svg" viewBox="0 0 80 80" aria-hidden="true">
+        <rect x="18" y="30" width="44" height="30" rx="4" fill="#15803d" opacity="0.12"></rect>
+        <path d="M16 32 L40 16 L64 32" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="28" y="34" width="24" height="22" rx="3" fill="#fefce8" stroke="#15803d" stroke-width="2"></rect>
+        <rect x="37" y="40" width="6" height="16" rx="1.5" fill="#22c55e"></rect>
+        <path d="M54 50 C58 46, 62 44, 66 44 C63 49, 59 53, 54 55 Z" fill="#22c55e"></path>
+      </svg>
+      <div>
+        <div class="logo-text-main">JMayer casette in legno</div>
+        <div class="logo-text-sub">Casette da giardino su misura</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#casette">Casette</a>
+      <a href="#accessori">Accessori</a>
+      <a href="#galleria">Galleria</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <h1 class="hero-title">Casette in legno per giardini vivi e organizzati</h1>
+        <p class="hero-subtitle">
+          JMayer casette in legno realizza casette da giardino su misura, con piccoli patio di ingresso,
+          finestre, fioriere abbinate e accessori interni per tenere tutto in ordine.
+        </p>
+        <div class="hero-badges">
+          <span class="badge">Progetto su misura</span>
+          <span class="badge">Legno per esterni</span>
+          <span class="badge">Montaggio professionale</span>
+        </div>
+        <div class="hero-buttons">
+          <a href="#casette" class="btn btn-primary">Guarda i modelli</a>
+          <a href="#contatti" class="btn btn-outline">Richiedi un preventivo</a>
+        </div>
+        <p class="hero-note">
+          Operiamo in <strong>Roma e provincia</strong> (aggiorna con la zona reale del cliente).
+        </p>
+      </div>
+
+      <div>
+        <div class="hero-visual">
+          <!-- Immagine hero grande -->
+          <img id="hero-image" src="imgcasetta-hero.png" alt="Casetta in legno JMayer" />
+        </div>
+        <!-- Thumbs cliccabili per cambiare la foto hero -->
+        <div class="hero-thumbs">
+          <button class="hero-thumb active" data-hero="imgcasetta-hero.png">
+            <img src="imgcasetta-hero.png" alt="Casetta standard" />
+          </button>
+          <button class="hero-thumb" data-hero="imgcasetta-patio.png">
+            <img src="imgcasetta-patio.png" alt="Casetta con patio" />
+          </button>
+          <button class="hero-thumb" data-hero="imgcasette-collage.png">
+            <img src="imgcasette-collage.png" alt="Vari modelli di casette" />
+          </button>
+          <button class="hero-thumb" data-hero="imgcasetta-cantiere.png">
+            <img src="imgcasetta-cantiere.png" alt="Casetta in costruzione JMayer" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERCHE' SCEGLIERCI -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Perché scegliere JMayer casette in legno</h2>
+      <p class="section-subtitle">
+        Non vendiamo casette prefabbricate tutte uguali: partiamo dalle tue misure e dal tuo giardino,
+        per progettare una struttura che sia davvero utile e proporzionata allo spazio.
+      </p>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3 class="card-title">Progetto dedicato</h3>
+          <p class="card-text">
+            Dalla casetta compatta porta-attrezzi al modello con patio e finestre, studiamo dimensioni
+            e disposizione in base a come vuoi usare lo spazio.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Legno e trattamenti per esterno</h3>
+          <p class="card-text">
+            Usiamo legno selezionato, impregnanti e finiture pensate per resistere a sole, pioggia
+            e umidità, con manutenzione semplice nel tempo.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Montaggio chiavi in mano</h3>
+          <p class="card-text">
+            Prepariamo gli elementi nel nostro laboratorio e li montiamo in loco, con tempi chiari
+            e cantiere ordinato.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASETTE -->
+  <section id="casette">
+    <div class="container">
+      <h2 class="section-title">Modelli di casette da giardino</h2>
+      <p class="section-subtitle">
+        Alcuni esempi per dare un’idea di misure e soluzioni. Ogni casetta può essere modificata in altezza,
+        larghezza, posizione di porta e finestre, presenza di patio e fioriere.
+      </p>
+
+      <div class="grid grid-3">
+        <div class="card">
+          <h3 class="card-title">Linea Compact</h3>
+          <p class="card-tag">Da 2,0 × 1,8 m – solo casetta</p>
+          <p class="card-text">
+            Ideale come ripostiglio per attrezzi, biciclette e materiale da giardino.
+            In opzione piccola finestra e fioriera frontale.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Occup ingombro ridotto</span>
+            <span class="chip">Porta singola</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Linea Patio</h3>
+          <p class="card-tag">Da 2,5 × 2,5 m – casetta + piccolo portico</p>
+          <p class="card-text">
+            Casetta con mini patio di ingresso coperto, ringhiera in legno e fioriere integrate.
+            Perfetta per zona relax o giochi bambini.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Patio frontale</span>
+            <span class="chip">Finestre con fioriera</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Linea Studio</h3>
+          <p class="card-tag">Da 3,5 × 3,0 m in su – su misura</p>
+          <p class="card-text">
+            Casette più grandi pensate come piccolo studio, laboratorio o stanza hobby nel giardino,
+            con finestre maggiorate e isolamento a richiesta.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Progetto personalizzato</span>
+            <span class="chip">Struttura rinforzata</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCESSORI -->
+  <section id="accessori">
+    <div class="container">
+      <h2 class="section-title">Accessori in legno coordinati</h2>
+      <p class="section-subtitle">
+        Fioriere, porta vasi, mensole e piccoli arredi in legno, studiati per essere proporzionati
+        alla casetta e al giardino.
+      </p>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3 class="card-title">Fioriere e porta vasi</h3>
+          <p class="card-text">
+            Fioriere singole, moduli componibili o cassoni più grandi, realizzati con lo stesso legno
+            e la stessa finitura della casetta.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Interni organizzati</h3>
+          <p class="card-text">
+            Mensole, pannelli porta attrezzi, porta-scope, panche e coperture per bidoni.
+            Tutto su misura, per sfruttare al massimo ogni centimetro.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERIA -->
+  <section id="galleria">
+    <div class="container">
+      <h2 class="section-title">Galleria casette JMayer</h2>
+      <p class="section-subtitle">
+        Alcune viste delle casette con patio, finestre e fioriere, e una foto dal vivo in fase di montaggio.
+        Clicca per vedere l’immagine più grande.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" data-large="imgcasetta-patio.png">
+          <img src="imgcasetta-patio.png" alt="Casetta in legno con patio e fioriera" />
+          <div class="gallery-label">Casetta con patio</div>
+        </div>
+        <div class="gallery-item" data-large="imgcasetta-1.png">
+          <img src="imgcasetta-1.png" alt="Casetta in legno con finestre" />
+          <div class="gallery-label">Casetta finestrata</div>
+        </div>
+        <div class="gallery-item" data-large="imgcasetta-2.png">
+          <img src="imgcasetta-2.png" alt="Casetta da giardino con fioriere" />
+          <div class="gallery-label">Fioriere abbinate</div>
+        </div>
+        <div class="gallery-item" data-large="imgcasetta-cantiere.png">
+          <img src="imgcasetta-cantiere.png" alt="Casetta JMayer in costruzione" />
+          <div class="gallery-label">Casetta in costruzione reale</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Come funziona</h2>
+      <p class="section-subtitle">
+        Un percorso semplice, dal primo contatto alla casetta montata nel tuo giardino.
+      </p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-number">1. Idee e misure</div>
+          <p class="card-text">
+            Ci invii qualche foto e le misure del giardino (oppure fissiamo un sopralluogo)
+            e ci racconti come vorresti utilizzare la casetta.
+          </p>
+        </div>
+        <div class="card">
+          <div class="step-number">2. Proposta e preventivo</div>
+          <p class="card-text">
+            Ti presentiamo una proposta con disegno, dimensioni, tipo di legno, finiture, accessori
+            e prezzo chiaro, con eventuali varianti.
+          </p>
+        </div>
+        <div class="card">
+          <div class="step-number">3. Realizzazione e montaggio</div>
+          <p class="card-text">
+            Prepariamo la casetta nel nostro laboratorio e la montiamo da te, lasciando tutto pulito
+            e pronto all’uso.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Domande frequenti</h2>
+      <p class="section-subtitle">
+        Alcune risposte rapide. Per dubbi specifici puoi scriverci direttamente.
+      </p>
+
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>Realizzate casette anche su misure diverse da quelle in esempio?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-body">
+          <p>
+            Sì, gli esempi servono solo come base: possiamo adattare larghezza, profondità, altezza e
+            posizione di porte e finestre in base al tuo spazio.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>Potete aggiungere isolamento o impianto elettrico?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-body">
+          <p>
+            In molti casi sì: a seconda dell’uso (studio, laboratorio, stanza giochi) valutiamo insieme
+            la soluzione migliore e le eventuali predisposizioni.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-header">
+          <span>Quanto tempo passa tra l’ordine e il montaggio?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-body">
+          <p>
+            Dipende dal periodo e dalla complessità del progetto, ma in media siamo tra 3 e 6 settimane.
+            In fase di preventivo ti indichiamo sempre una data indicativa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATTI -->
+  <section id="contatti">
+    <div class="container">
+      <h2 class="section-title">Contatta JMayer casette in legno</h2>
+      <p class="section-subtitle">
+        Raccontaci cosa vorresti realizzare: ti risponderemo con una proposta su misura.
+      </p>
+
+      <div class="contact-wrapper">
+        <div>
+          <p><strong>Telefono / WhatsApp:</strong> +39 333 123 4567</p>
+          <p><strong>Email:</strong> info@jmayercasette.it</p>
+          <p><strong>Zona di lavoro:</strong> Roma e provincia (personalizza).</p>
+          <p><strong>Orari:</strong> Lun–Ven 9:00–18:30 (personalizza).</p>
+          <p style="margin-top:10px;font-size:0.9rem;">
+            Per un primo preventivo puoi inviarci <strong>foto e misure del giardino</strong> via WhatsApp
+            o email, indicando l’uso principale della casetta.
+          </p>
+        </div>
+
+        <div>
+          <form>
+            <div>
+              <label for="nome">Nome e cognome</label>
+              <input type="text" id="nome" name="nome" placeholder="Il tuo nome" />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="tua@email.it" />
+            </div>
+            <div>
+              <label for="telefono">Telefono</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="+39 ..." />
+            </div>
+            <div>
+              <label for="messaggio">Messaggio</label>
+              <textarea id="messaggio" name="messaggio" placeholder="Descrivi lo spazio e la casetta che ti piacerebbe realizzare."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Invia richiesta</button>
+            <p style="font-size:0.75rem; opacity:0.7; margin-top:4px;">
+              Il form è solo dimostrativo: per farlo funzionare va collegato a un sistema di invio email.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> JMayer casette in legno – Tutti i diritti riservati.
+  </div>
+</footer>
+
+<!-- JS per navbar, hero dinamico, galleria e FAQ -->
+<script>
+  // Anno corrente nel footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Ombra navbar quando si scrolla
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Cambio immagine hero al click sulle thumb
+  const heroImage = document.getElementById('hero-image');
+  const heroThumbs = document.querySelectorAll('.hero-thumb');
+  heroThumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      const src = thumb.getAttribute('data-hero');
+      heroImage.src = src;
+      heroThumbs.forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+    });
+  });
+
+  // Lightbox galleria
+  const lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.innerHTML = `
+    <div class="lightbox-inner">
+      <img src="" alt="Casetta in legno JMayer" id="lightbox-img">
+      <div class="lightbox-close">Chiudi ✕</div>
+    </div>`;
+  document.body.appendChild(lightbox);
+
+  const lightboxImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const src = item.getAttribute('data-large');
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
+      lightbox.classList.remove('open');
+    }
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const header = item.querySelector('.faq-header');
+    const body = item.querySelector('.faq-body');
+    const icon = item.querySelector('.faq-icon');
+
+    header.addEventListener('click', () => {
+      const isOpen = body.style.maxHeight && body.style.maxHeight !== '0px';
+      document.querySelectorAll('.faq-body').forEach(b => {
+        b.style.maxHeight = null;
+        b.classList.remove('open');
+      });
+      document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+
+      if (!isOpen) {
+        body.style.maxHeight = body.scrollHeight + 'px';
+        body.classList.add('open');
+        icon.textContent = '–';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
